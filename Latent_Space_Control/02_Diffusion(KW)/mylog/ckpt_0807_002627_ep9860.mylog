@@ -1,0 +1,46 @@
+Training summary
+================
+run_id: 0807_002627
+n_x: 2500
+n_u: 36
+n_z: 60
+encoder: {'layers': [{'nodes': 64, 'activation': 'elu'}, {'nodes': 32, 'activation': 'elu'}]}
+decoder: {'layers': [{'nodes': 32, 'activation': 'elu'}, {'nodes': 64, 'activation': 'elu'}]}
+bilinear: False
+epochs: 10000
+loss_weights: (1.0, 1.0, 1.0, 1e-06)
+num_steps_time: 30
+lr: 1.00e-04
+batch_size: 30
+split_val: 3.00e-01
+split_test: 0.00e+00
+cache_dataset: True
+shuffle_buffer_fraction: 1.00e+00
+keep_top_k: 1
+seed: 45
+scale: (True, True)
+len_time: 30
+num_shifts: 16
+raw_trajectories: 100
+raw_time_steps: 501
+raw_windows: 1600
+effective_windows: 1590
+dropped_windows: 10
+train_batches_per_epoch: 37
+val_batches_per_epoch: 15
+test_batches: 1
+num_trainable_parameters: 332908
+training_duration_s: 12958.403
+
+best_checkpoint: ckpt/ckpt_0807_002627_ep9860.weights.h5
+best_scalers: ckpt/ckpt_0807_002627_ep9860.scalers.npz
+best_options: ckpt/ckpt_0807_002627_ep9860.opts.json
+training_log: mylog/ckpt_0807_002627_ep9860.mylog
+best_val_loss_history: mylog/0807_002627_best_val_loss.csv
+
+best_epoch: 9860
+loss           : 7.0596e-04    val_loss       : 7.0347e-04
+loss_recon     : 2.67e-04      val_loss_recon : 2.63e-04
+loss_single    : 2.19e-04      val_loss_single: 2.18e-04
+loss_multi     : 2.20e-04      val_loss_multi : 2.22e-04
+loss_reg       : 6.34e-08      val_loss_reg   : 6.34e-08

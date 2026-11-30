@@ -1,0 +1,46 @@
+Training summary
+================
+run_id: 0803_160808
+n_x: 2500
+n_u: 36
+n_z: 20
+encoder: {'layers': [{'nodes': 256, 'activation': 'elu'}]}
+decoder: {'layers': [{'nodes': 256, 'activation': 'elu'}]}
+bilinear: False
+epochs: 10000
+loss_weights: (1.0, 1.0, 1.0, 1e-06)
+num_steps_time: 30
+lr: 1.00e-04
+batch_size: 30
+split_val: 3.00e-01
+split_test: 0.00e+00
+cache_dataset: True
+shuffle_buffer_fraction: 1.00e+00
+keep_top_k: 1
+seed: 45
+scale: (True, True)
+len_time: 30
+num_shifts: 16
+raw_trajectories: 100
+raw_time_steps: 501
+raw_windows: 1600
+effective_windows: 1590
+dropped_windows: 10
+train_batches_per_epoch: 37
+val_batches_per_epoch: 15
+test_batches: 1
+num_trainable_parameters: 1294012
+training_duration_s: 79383.263
+
+best_checkpoint: ckpt/ckpt_0803_160808_ep3594.weights.h5
+best_scalers: ckpt/ckpt_0803_160808_ep3594.scalers.npz
+best_options: ckpt/ckpt_0803_160808_ep3594.opts.json
+training_log: mylog/ckpt_0803_160808_ep3594.mylog
+best_val_loss_history: mylog/0803_160808_best_val_loss.csv
+
+best_epoch: 3594
+loss           : 4.1608e-03    val_loss       : 3.5165e-03
+loss_recon     : 1.38e-03      val_loss_recon : 1.17e-03
+loss_single    : 1.38e-03      val_loss_single: 1.17e-03
+loss_multi     : 1.39e-03      val_loss_multi : 1.18e-03
+loss_reg       : 3.65e-08      val_loss_reg   : 3.65e-08

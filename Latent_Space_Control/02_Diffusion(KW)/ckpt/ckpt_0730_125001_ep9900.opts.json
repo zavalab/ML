@@ -1,0 +1,52 @@
+{
+  "batch_size": 30,
+  "bilinear": false,
+  "cache_dataset": true,
+  "decoder": {
+    "layers": [
+      {
+        "activation": "elu",
+        "nodes": 32
+      },
+      {
+        "activation": "elu",
+        "nodes": 64
+      }
+    ]
+  },
+  "encoder": {
+    "layers": [
+      {
+        "activation": "elu",
+        "nodes": 64
+      },
+      {
+        "activation": "elu",
+        "nodes": 32
+      }
+    ]
+  },
+  "epochs": 10000,
+  "keep_top_k": 1,
+  "len_time": 30,
+  "loss_weights": [
+    1.0,
+    1.0,
+    1.0,
+    1e-06
+  ],
+  "lr": 0.0001,
+  "n_u": 36,
+  "n_x": 2500,
+  "n_z": 34,
+  "num_shifts": 16,
+  "num_steps_time": 30,
+  "scale": [
+    true,
+    true
+  ],
+  "seed": 45,
+  "shuffle_buffer_fraction": 1.0,
+  "split_test": 0.0,
+  "split_val": 0.3
+}
