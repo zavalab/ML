@@ -1,0 +1,49 @@
+Training summary
+================
+run_id: 0820_022845
+n_x: 80
+n_u: 6
+n_z: 60
+encoder: {'layers': [{'nodes': 128, 'activation': 'elu'}, {'nodes': 192, 'activation': 'elu'}, {'nodes': 128, 'activation': 'elu'}]}
+decoder: {'layers': [{'nodes': 128, 'activation': 'elu'}, {'nodes': 192, 'activation': 'elu'}, {'nodes': 128, 'activation': 'elu'}]}
+bilinear: False
+epochs: 3000
+loss_weights: (1.0, 1.0, 1.0, 1e-06)
+num_steps_time: 30
+lr: 1.00e-03
+lr_decay_factor: 1.00e-01
+lr_decay_boundaries: (0.3, 0.8)
+batch_size: 60
+split_val: 3.00e-01
+split_test: 0.00e+00
+cache_dataset: True
+shuffle_buffer_fraction: 1.00e+00
+keep_top_k: 1
+seed: 42
+scale: (True, True)
+len_time: 30
+num_shifts: 13
+raw_trajectories: 1000
+raw_time_steps: 401
+raw_windows: 13000
+effective_windows: 12960
+dropped_windows: 40
+train_batches_per_epoch: 151
+val_batches_per_epoch: 64
+test_batches: 1
+num_trainable_parameters: 135600
+training_duration_s: 9486.056
+
+best_checkpoint: ckpt/ckpt_0820_022845_ep2812.weights.h5
+best_scalers: ckpt/ckpt_0820_022845_ep2812.scalers.npz
+best_options: ckpt/ckpt_0820_022845_ep2812.opts.json
+training_log: mylog/ckpt_0820_022845_ep2812.mylog
+best_val_loss_history: mylog/0820_022845_best_val_loss.csv
+
+best_epoch: 2812
+loss           : 1.8903e-04    val_loss       : 4.3820e-04
+loss_recon     : 1.33e-05      val_loss_recon : 1.39e-05
+loss_single    : 1.09e-05      val_loss_single: 1.15e-05
+loss_multi     : 1.65e-04      val_loss_multi : 4.13e-04
+loss_reg       : 9.79e-08      val_loss_reg   : 9.79e-08
+learning_rate: 1.00e-05

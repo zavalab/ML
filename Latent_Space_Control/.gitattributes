@@ -1,0 +1,2 @@
+02_Diffusion(KW)/data/data_FOM.h5 filter=lfs diff=lfs merge=lfs -text
+03_KSE_6(KW)/data/data_FOM.h5 filter=lfs diff=lfs merge=lfs -text
