@@ -1,0 +1,25 @@
+{
+  "Adam-SGD": {
+    "iterations": 29000,
+    "termination": "iteration budget",
+    "seconds": 55.195056384000054,
+    "audit_mean": 76.07318900318839,
+    "audit_se": 0.10095665333258627
+  },
+  "Adam-SAA": {
+    "iterations": 3000,
+    "termination": "iteration budget",
+    "seconds": 837.4221326210005,
+    "audit_mean": 77.23455897880223,
+    "audit_se": 0.2515820353332326
+  },
+  "TR-SAA": {
+    "iterations": 55,
+    "fg_calls": 57,
+    "H_calls": 57,
+    "termination": "Optimization terminated successfully.",
+    "seconds": 36.923835537,
+    "audit_mean": 75.41604652091013,
+    "audit_se": 0.08425345511427941
+  }
+}

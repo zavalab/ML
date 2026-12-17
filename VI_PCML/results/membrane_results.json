@@ -1,0 +1,290 @@
+{
+  "posterior": {
+    "Hybrid (VI on Rm, omega, B; MAP NN)": {
+      "R_m": {
+        "median": 0.20065217362417864,
+        "lo": 0.19994916377301522,
+        "hi": 0.20135765521786653,
+        "cv": 0.002133602714018259,
+        "true": 0.2,
+        "inside": true
+      },
+      "omega": {
+        "median": 0.7481222893336438,
+        "lo": 0.7424062492928412,
+        "hi": 0.753882339124875,
+        "cv": 0.00466252516680382,
+        "true": 0.75,
+        "inside": true
+      },
+      "B": {
+        "median": 1.2068493412079129,
+        "lo": 1.201572556142531,
+        "hi": 1.212149299622656,
+        "cv": 0.0026638000697323055,
+        "true": 1.2,
+        "inside": false
+      }
+    },
+    "Mechanistic (constant alpha)": {
+      "R_m": {
+        "median": 0.22267716728730919,
+        "lo": 0.22211034006700325,
+        "hi": 0.22324544105484742,
+        "cv": 0.0015493960538582228,
+        "true": 0.2,
+        "inside": false
+      },
+      "omega": {
+        "median": 0.720064959402528,
+        "lo": 0.7143627671519369,
+        "hi": 0.7258126677381642,
+        "cv": 0.0048331421137647965,
+        "true": 0.75,
+        "inside": false
+      },
+      "B": {
+        "median": 1.1923402050111178,
+        "lo": 1.1873102878751467,
+        "hi": 1.1973914308703881,
+        "cv": 0.0025698773408190526,
+        "true": 1.2,
+        "inside": false
+      }
+    },
+    "Reference (true fouling law)": {
+      "R_m": {
+        "median": 0.200721262367057,
+        "lo": 0.20013764964986427,
+        "hi": 0.20130657693197437,
+        "cv": 0.0017700991911423275,
+        "true": 0.2,
+        "inside": false
+      },
+      "omega": {
+        "median": 0.7462302777072123,
+        "lo": 0.7410475410012786,
+        "hi": 0.7514492614260255,
+        "cv": 0.0042367505714308714,
+        "true": 0.75,
+        "inside": true
+      },
+      "B": {
+        "median": 1.2048879840859774,
+        "lo": 1.1995977060057308,
+        "hi": 1.2102015925227483,
+        "cv": 0.0026749834439664276,
+        "true": 1.2,
+        "inside": true
+      }
+    }
+  },
+  "audit": {
+    "Hybrid (VI on Rm, omega, B; MAP NN)": [
+      219.88098528789197,
+      0.0687278578325628
+    ],
+    "Mechanistic (constant alpha)": [
+      421.535620443316,
+      0.08533942186255264
+    ],
+    "Reference (true fouling law)": [
+      221.4967907099765,
+      0.07042911879810049
+    ]
+  },
+  "prediction": {
+    "Hybrid (VI on Rm, omega, B; MAP NN)": {
+      "runs": {
+        "interpolation": {
+          "dP": 12.5,
+          "c0": 4.5,
+          "rmse_J": 0.1592743767713929,
+          "rmse_cp": 0.0008909900350667877,
+          "cover_J": 0.3442622950819672,
+          "cover_cp": 0.7377049180327869,
+          "width_J": 0.22360690314597706,
+          "width_cp": 0.0022381095913202786
+        },
+        "extrapolation in c_b(0)": {
+          "dP": 17.5,
+          "c0": 7.5,
+          "rmse_J": 0.3751719714495325,
+          "rmse_cp": 0.0033163633677094,
+          "cover_J": 0.2459016393442623,
+          "cover_cp": 0.2459016393442623,
+          "width_J": 0.2680163802895932,
+          "width_cp": 0.003853293909619815
+        },
+        "extrapolation in pressure": {
+          "dP": 25.0,
+          "c0": 4.0,
+          "rmse_J": 0.6158061896217452,
+          "rmse_cp": 0.021012596898187942,
+          "cover_J": 0.11475409836065574,
+          "cover_cp": 0.21311475409836064,
+          "width_J": 0.27676172930880905,
+          "width_cp": 0.00772543873866816
+        }
+      },
+      "fraction_trajectories_with_rising_flux": 0.0,
+      "fraction_trajectories_with_negative_cp": 0.0
+    },
+    "Mechanistic (constant alpha)": {
+      "runs": {
+        "interpolation": {
+          "dP": 12.5,
+          "c0": 4.5,
+          "rmse_J": 0.816731569116399,
+          "rmse_cp": 0.0039185580193965034,
+          "cover_J": 0.11475409836065574,
+          "cover_cp": 0.16393442622950818,
+          "width_J": 0.25355357324030653,
+          "width_cp": 0.0023105705025507897
+        },
+        "extrapolation in c_b(0)": {
+          "dP": 17.5,
+          "c0": 7.5,
+          "rmse_J": 1.0912527894883959,
+          "rmse_cp": 0.012429493605854205,
+          "cover_J": 0.09836065573770492,
+          "cover_cp": 0.08196721311475409,
+          "width_J": 0.3262382413165915,
+          "width_cp": 0.004129666804153971
+        },
+        "extrapolation in pressure": {
+          "dP": 25.0,
+          "c0": 4.0,
+          "rmse_J": 1.9044833787890372,
+          "rmse_cp": 0.021905014283582987,
+          "cover_J": 0.06557377049180328,
+          "cover_cp": 0.18032786885245902,
+          "width_J": 0.3878786444852732,
+          "width_cp": 0.011171272155184785
+        }
+      },
+      "fraction_trajectories_with_rising_flux": 0.0,
+      "fraction_trajectories_with_negative_cp": 0.0
+    },
+    "NODE ensemble": {
+      "runs": {
+        "interpolation": {
+          "dP": 12.5,
+          "c0": 4.5,
+          "rmse_J": 4.159743889817888,
+          "rmse_cp": 0.08390213936594389,
+          "cover_J": 0.16393442622950818,
+          "cover_cp": 0.9016393442622951,
+          "width_J": 4.804349699092135,
+          "width_cp": 0.15553089010107096
+        },
+        "extrapolation in c_b(0)": {
+          "dP": 17.5,
+          "c0": 7.5,
+          "rmse_J": 12.28082640764382,
+          "rmse_cp": 0.3857555176158488,
+          "cover_J": 0.0,
+          "cover_cp": 0.0,
+          "width_J": 9.582352790721744,
+          "width_cp": 0.2170354114779307
+        },
+        "extrapolation in pressure": {
+          "dP": 25.0,
+          "c0": 4.0,
+          "rmse_J": 3.7421678969070733,
+          "rmse_cp": 0.23585168770371376,
+          "cover_J": 0.819672131147541,
+          "cover_cp": 0.8852459016393442,
+          "width_J": 22.049072510588232,
+          "width_cp": 0.4600884512561959
+        }
+      },
+      "fraction_trajectories_with_rising_flux": 0.2,
+      "fraction_trajectories_with_negative_cp": 0.13333333333333333
+    }
+  },
+  "mechanistic_alpha": 0.00026225051566040636,
+  "tr_saa": {
+    "hybrid_map_nn": {
+      "iterations": 367,
+      "seconds": 458.088145232,
+      "stages": [
+        {
+          "K": 8,
+          "iterations": 145,
+          "objective": 218.81433238523516,
+          "max_abs_gradient": 0.00031399857247349505,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 32,
+          "iterations": 29,
+          "objective": 218.98364932752915,
+          "max_abs_gradient": 0.0005644887933851095,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 128,
+          "iterations": 193,
+          "objective": 219.75537414784688,
+          "max_abs_gradient": 2.8172268023599057e-05,
+          "message": "Optimization terminated successfully."
+        }
+      ]
+    },
+    "mechanistic": {
+      "iterations": 58,
+      "seconds": 4.874728156000003,
+      "stages": [
+        {
+          "K": 8,
+          "iterations": 26,
+          "objective": 419.55533711810136,
+          "max_abs_gradient": 0.0003070984203885497,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 32,
+          "iterations": 12,
+          "objective": 420.46975004269484,
+          "max_abs_gradient": 0.00010705062017279943,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 128,
+          "iterations": 20,
+          "objective": 421.533764327557,
+          "max_abs_gradient": 2.7326369975710918e-05,
+          "message": "Optimization terminated successfully."
+        }
+      ]
+    },
+    "reference_true_law": {
+      "iterations": 48,
+      "seconds": 5.591988511000011,
+      "stages": [
+        {
+          "K": 8,
+          "iterations": 20,
+          "objective": 220.30361045033996,
+          "max_abs_gradient": 0.00020991895674556793,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 32,
+          "iterations": 11,
+          "objective": 220.4958370536539,
+          "max_abs_gradient": 2.6699786452866192e-05,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 128,
+          "iterations": 17,
+          "objective": 221.35762028803933,
+          "max_abs_gradient": 2.7485285922779212e-05,
+          "message": "Optimization terminated successfully."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "posterior": {
+    "Hybrid (VI on b, c; MAP NN)": {
+      "b": {
+        "median": 212.112917740913,
+        "lo": 209.10611015436848,
+        "hi": 215.16296123221338,
+        "cv": 0.008678988761900845,
+        "true": 209.20502092050208,
+        "inside": true
+      },
+      "c": {
+        "median": 2.0913124731176103,
+        "lo": 2.078463766900808,
+        "hi": 2.1042406078306293,
+        "cv": 0.00374638250550769,
+        "true": 2.092050209205021,
+        "inside": true
+      }
+    },
+    "Hybrid (VI on b, c, NN)": {
+      "b": {
+        "median": 209.95197541259364,
+        "lo": 207.0227209620021,
+        "hi": 212.92267715745524,
+        "cv": 0.008541194960185202,
+        "true": 209.20502092050208,
+        "inside": true
+      },
+      "c": {
+        "median": 2.08160489527103,
+        "lo": 2.070224381076251,
+        "hi": 2.0930479708502276,
+        "cv": 0.0033326336790624645,
+        "true": 2.092050209205021,
+        "inside": true
+      }
+    },
+    "Mechanistic (Arrhenius)": {
+      "b": {
+        "median": 236.06722161811967,
+        "lo": 233.63101611735132,
+        "hi": 238.52883084028,
+        "cv": 0.0063061308308685554,
+        "true": 209.20502092050208,
+        "inside": false
+      },
+      "c": {
+        "median": 2.189651068799419,
+        "lo": 2.1791317837552153,
+        "hi": 2.2002211334057704,
+        "cv": 0.0029274581632745566,
+        "true": 2.092050209205021,
+        "inside": false
+      }
+    },
+    "Reference (true kinetics)": {
+      "b": {
+        "median": 211.5124960529184,
+        "lo": 208.6545231191095,
+        "hi": 214.40961507936058,
+        "cv": 0.008270027300786057,
+        "true": 209.20502092050208,
+        "inside": true
+      },
+      "c": {
+        "median": 2.102504150442224,
+        "lo": 2.0907484425502014,
+        "hi": 2.1143259574713933,
+        "cv": 0.0034084976041151576,
+        "true": 2.092050209205021,
+        "inside": true
+      }
+    }
+  },
+  "mechanistic_E": 4059.223374049264,
+  "audit": {
+    "Hybrid (VI on b, c; MAP NN)": [
+      79.26374750161335,
+      0.08534769858992554
+    ],
+    "Hybrid (VI on b, c, NN)": [
+      146.14480193078683,
+      0.48445226749947
+    ],
+    "Mechanistic (Arrhenius)": [
+      262.82951749187635,
+      0.10276799264611128
+    ],
+    "Reference (true kinetics)": [
+      80.46321583099683,
+      0.08491162999216641
+    ]
+  },
+  "prediction": {
+    "Hybrid (VI on b, c; MAP NN)": {
+      "interpolation": {
+        "rmse_CA": 0.003039561410351848,
+        "rmse_T": 0.1909147275556719,
+        "cover_CA": 0.018518518518518517,
+        "cover_T": 0.5246913580246914,
+        "width_CA": 0.0012823671342832529,
+        "width_T": 0.3609703291482615
+      },
+      "extrapolation": {
+        "rmse_CA": 0.008151433050164688,
+        "rmse_T": 0.6633737126256164,
+        "cover_CA": 0.018518518518518517,
+        "cover_T": 0.08024691358024691,
+        "width_CA": 0.0003218441827719544,
+        "width_T": 0.2680036866346223
+      }
+    },
+    "Hybrid (VI on b, c, NN)": {
+      "interpolation": {
+        "rmse_CA": 0.005689061614530682,
+        "rmse_T": 0.4060735652001824,
+        "cover_CA": 0.37037037037037035,
+        "cover_T": 0.5833333333333334,
+        "width_CA": 0.009607506965639485,
+        "width_T": 0.7708536781154185
+      },
+      "extrapolation": {
+        "rmse_CA": 0.014284788582481665,
+        "rmse_T": 1.1385389632638865,
+        "cover_CA": 0.12345679012345678,
+        "cover_T": 0.09259259259259259,
+        "width_CA": 0.00596943566651997,
+        "width_T": 0.5220887937083658
+      }
+    },
+    "Mechanistic (Arrhenius)": {
+      "interpolation": {
+        "rmse_CA": 0.009821601227118124,
+        "rmse_T": 0.6148421920150833,
+        "cover_CA": 0.046296296296296294,
+        "cover_T": 0.24074074074074073,
+        "width_CA": 0.0021781937279538033,
+        "width_T": 0.32594782553676566
+      },
+      "extrapolation": {
+        "rmse_CA": 0.01800402702045338,
+        "rmse_T": 1.3578365992916825,
+        "cover_CA": 0.018518518518518517,
+        "cover_T": 0.024691358024691357,
+        "width_CA": 0.0031628866780077313,
+        "width_T": 0.37612279929536596
+      }
+    },
+    "NODE ensemble": {
+      "interpolation": {
+        "rmse_CA": 0.004170921896848346,
+        "rmse_T": 0.27706872889680934,
+        "cover_CA": 0.2037037037037037,
+        "cover_T": 0.19753086419753085,
+        "width_CA": 0.0036936634709775484,
+        "width_T": 0.27072744362019063
+      },
+      "extrapolation": {
+        "rmse_CA": 0.009042875506847712,
+        "rmse_T": 0.7403418528030316,
+        "cover_CA": 0.08641975308641975,
+        "cover_T": 0.06172839506172839,
+        "width_CA": 0.007974065612840813,
+        "width_T": 0.5832780855047967
+      }
+    }
+  },
+  "node_balance_violation_K_per_min": [
+    6.631278376061552,
+    4.777961941365653,
+    6.197653256504047,
+    3.255408388569087,
+    3.50904119408046,
+    6.423952622878671,
+    4.302983138314758,
+    4.774108521637643,
+    8.773011416315365,
+    2.3577400985809156
+  ],
+  "tr_saa": {
+    "hybrid_map_nn": {
+      "iterations": 200,
+      "seconds": 6.465070193999999,
+      "stages": [
+        {
+          "K": 8,
+          "iterations": 141,
+          "objective": 78.13924946945781,
+          "max_abs_gradient": 0.000558776024306767,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 32,
+          "iterations": 24,
+          "objective": 78.49261875337837,
+          "max_abs_gradient": 0.0004598823395985385,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 128,
+          "iterations": 35,
+          "objective": 78.93889912484578,
+          "max_abs_gradient": 5.627415749920317e-05,
+          "message": "Optimization terminated successfully."
+        }
+      ]
+    },
+    "hybrid_full_vi": {
+      "iterations": 266,
+      "seconds": 16.070417559,
+      "stages": [
+        {
+          "K": 8,
+          "iterations": 150,
+          "objective": 88.1902933230662,
+          "max_abs_gradient": 0.00036577287382185515,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 32,
+          "iterations": 60,
+          "objective": 138.5364728205045,
+          "max_abs_gradient": 0.00040740824309892787,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 128,
+          "iterations": 56,
+          "objective": 142.07282135016823,
+          "max_abs_gradient": 4.69896508494827e-05,
+          "message": "Optimization terminated successfully."
+        }
+      ]
+    },
+    "mechanistic": {
+      "iterations": 57,
+      "seconds": 2.014213825000006,
+      "stages": [
+        {
+          "K": 8,
+          "iterations": 23,
+          "objective": 260.843969933856,
+          "max_abs_gradient": 0.0005633455561467927,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 32,
+          "iterations": 16,
+          "objective": 261.9533783284125,
+          "max_abs_gradient": 0.00023318980605324668,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 128,
+          "iterations": 18,
+          "objective": 262.6930953348062,
+          "max_abs_gradient": 4.340366513133631e-05,
+          "message": "Optimization terminated successfully."
+        }
+      ]
+    },
+    "reference_true_kinetics": {
+      "iterations": 42,
+      "seconds": 1.263829696000002,
+      "stages": [
+        {
+          "K": 8,
+          "iterations": 18,
+          "objective": 79.34425024046186,
+          "max_abs_gradient": 0.00024667948196595014,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 32,
+          "iterations": 9,
+          "objective": 79.69443172993891,
+          "max_abs_gradient": 0.0007763489675639557,
+          "message": "Optimization terminated successfully."
+        },
+        {
+          "K": 128,
+          "iterations": 15,
+          "objective": 80.14120962640958,
+          "max_abs_gradient": 3.634600782453923e-05,
+          "message": "Optimization terminated successfully."
+        }
+      ]
+    }
+  }
+}

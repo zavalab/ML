@@ -1,0 +1,8 @@
+# Tested with Python 3.13 and the versions below (CPU only).
+numpy>=2.0            # tested 2.5.3
+scipy>=1.13           # tested 1.18.1
+matplotlib>=3.9       # tested 3.11.2
+jax>=0.4.30           # tested 0.12.1 (installs jaxlib); provides jax.experimental.ode.odeint
+diffrax>=0.6          # tested 0.7.2 (notebooks 03, 05, 06)
+optax>=0.2            # tested 0.2.9 (notebooks 03, 05, 06)
+jupyterlab            # or any Jupyter front end
