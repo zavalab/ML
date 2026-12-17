@@ -1,18 +1,18 @@
-# VI-PCML: Scalable Parameter Estimation and Uncertainty Quantification in Physics-Constrained Models using Variational Inference
+# VI-PCML: Simultaneous Estimation and Uncertainty Quantification for Physics-Constrained Machine Learning using Variational Inference
 
 This repository contains the code and data needed to reproduce the results of the paper
 
-> A. Mukherjee and V. M. Zavala, *Scalable Parameter Estimation and Uncertainty Quantification in Physics Constrained Models using Variational Inference* (2026).
+> A. Mukherjee and V. M. Zavala, *Simultaneous Estimation and Uncertainty Quantification for Physics-Constrained Machine Learning using Variational Inference* (2026).
 
 **VI-PCML** estimates the parameters of a physics-constrained machine learning (PCML) model **and** their uncertainty in a single optimization problem. The physics is imposed as a hard constraint in the forward pass (every sampled parameter vector is propagated through the governing differential equations), and variational inference (VI) approximates the Bayesian posterior of the parameters by minimizing the reverse Kullback-Leibler (KL) divergence. Because VI replaces sampling (MCMC) with optimization, it can exploit the full machinery of nonlinear programming. In particular, we show that a **second-order trust-region method applied to a sequential sample average approximation (TR-SAA)** of the VI objective converges in far fewer iterations and less computing time than the standard first-order stochastic approach (Adam).
 
 Three case studies are included:
 
 1. **CO-oxidation microkinetic model (MKM)** (notebooks 01-04): four elementary steps, four rate constants, and an exact site balance. The physics are fully known; VI quantifies the uncertainty of the rate constants, and first- and second-order optimizers are compared.
-2. **CSTR with unknown kinetics** (notebook 05): a hybrid model in which a small neural network (NN) learns the temperature dependence of the rate constant inside exact material and energy balances, while VI quantifies the uncertainty of the energy-balance parameters $(-\Delta H)/(\rho c_p)$ and $UA/(V\rho c_p)$.
-3. **Membrane filtration with fouling** (notebook 06): a hybrid model in which a positive NN learns the specific fouling resistance inside exact transport laws (resistance in series, osmotic pressure, solution-diffusion) and volume and solute balances, while VI quantifies the uncertainty of the membrane resistance, the osmotic coefficient, and the solute permeance.
+2. **CSTR with unknown kinetics** (notebook 05): a PCML model in which a small neural network (NN) learns the temperature dependence of the rate constant inside exact material and energy balances, while VI quantifies the uncertainty of the energy-balance parameters $(-\Delta H)/(\rho c_p)$ and $UA/(V\rho c_p)$.
+3. **Membrane filtration with fouling** (notebook 06): a PCML model in which a positive NN learns the specific fouling resistance inside exact transport laws (resistance in series, osmotic pressure, solution-diffusion) and volume and solute balances, while VI quantifies the uncertainty of the membrane resistance, the osmotic coefficient, and the solute permeance.
 
-In the hybrid models, the NN enters as a positive multiplier of a mechanistic term (as in the physics-constrained NODEs of Thompson et al., PNAS 2026), so the physics fix the sign and the conservation structure of the dynamics. The NN weights are estimated jointly with the variational parameters as point (MAP) estimates; notebook 05 also runs full mean-field VI over the NN weights for comparison.
+In the PCML models, the NN enters as a positive multiplier of a mechanistic term (as in the physics-constrained NODEs of Thompson et al., PNAS 2026), so the physics fix the sign and the conservation structure of the dynamics. The NN weights are estimated jointly with the variational parameters as point (MAP) estimates; notebook 05 also runs full mean-field VI over the NN weights for comparison.
 
 ---
 
@@ -26,9 +26,12 @@ VI_PCML/
 ├── 02_VI_PCML_Microkinetic_Sequential_SAA.ipynb        # sequential SAA: TR-SAA vs Adam-SAA vs Adam-SGD
 ├── 03_NODE_vs_VI_PCML.ipynb                            # unconstrained neural ODEs vs VI-PCML
 ├── 04_MKM_Parametric_to_Predictive_Uncertainty.ipynb   # how parameter uncertainty propagates in the MKM
-├── 05_CSTR_Hybrid_VI_PCML.ipynb                        # hybrid CSTR: NN kinetics inside exact balances
-├── 06_Membrane_Fouling_VI_PCML.ipynb                   # hybrid membrane: NN fouling law inside exact transport and balances
-└── results/                                            # intermediate results passed between notebooks
+├── 05_CSTR_Hybrid_VI_PCML.ipynb                        # PCML CSTR: NN kinetics inside exact balances
+├── 06_Membrane_Fouling_VI_PCML.ipynb                   # PCML membrane: NN fouling law inside exact transport and balances
+├── 07_VLE_VI_PCML.ipynb                                # PCML VLE (steady state): NN excess Gibbs energy inside exact phase equilibrium
+├── pcml_vi.py                                          # SAA objective, TR-SAA, and audit used by notebook 07
+├── paper_figures/                                      # scripts that draw the figures of the paper (red/black/gray palette, no titles, grids)
+└── results/                                            # intermediate results passed between notebooks; results/figure_data holds the plotted curves
     └── README.md
 ```
 
@@ -40,10 +43,14 @@ All notebooks are stored **with their outputs**, so the results, including Figs.
 | `02_VI_PCML_Microkinetic_Sequential_SAA` | Sequential SAA with nested sample banks; Gauss-Newton trust region (TR-SAA) and Adam-SAA; independent audit; comparison of all three optimizers | Tables 1-2; Figs. 5 and 7; predictive statistics of Sec. 4.1 | `results/adam_sgd.npz` | `results/vi_posteriors.npz`, `results/optimizer_summary.json` | ~30 min |
 | `03_NODE_vs_VI_PCML` | Single NODE and 10-member NODE ensemble trained on 4x more data; comparison with the VI-PCML posterior predictive | Fig. 6; statistics of Sec. 4.1.2 | `results/vi_posteriors.npz` | – | <1 min |
 | `04_MKM_Parametric_to_Predictive_Uncertainty` | Propagation of an illustrative parameter distribution through the MKM; local sensitivities | Fig. 4; sensitivities of Sec. 3.1 | – | – | <1 min |
-| `05_CSTR_Hybrid_VI_PCML` | CSTR with non-Arrhenius (deactivating) kinetics; hybrid model (NN rate constant, VI on $b$, $c$) by TR-SAA; Arrhenius-only baseline; 10-member NODE ensemble; full VI over the NN weights; held-out predictions | Tables 3-4; Figs. 8-9; Sec. 4.2 | – | `results/cstr_results.json` | ~2 min |
-| `06_Membrane_Fouling_VI_PCML` | Batch crossflow filtration with fouling; hybrid model (NN specific fouling resistance, VI on $R_m$, $\omega$, $B$) by TR-SAA; constant-$\alpha$ baseline; 10-member NODE ensemble; held-out predictions and physical checks | Tables 5-6; Figs. 10-11; Sec. 4.3 | – | `results/membrane_results.json` | ~7 min |
+| `05_CSTR_Hybrid_VI_PCML` | CSTR with non-Arrhenius (deactivating) kinetics; PCML model (NN rate constant, VI on $b$, $c$) by TR-SAA; Arrhenius-only baseline; 10-member NODE ensemble; full VI over the NN weights; held-out predictions | Tables 3-4; Figs. 8-9; Sec. 4.2 | – | `results/cstr_results.json` | ~2 min |
+| `06_Membrane_Fouling_VI_PCML` | Batch crossflow filtration with fouling; PCML model (NN specific fouling resistance, VI on $R_m$, $\gamma$, $B$) by TR-SAA; constant-$\alpha$ baseline; 10-member NODE ensemble; held-out predictions and physical checks | Tables 5-6; Figs. 10-11; Sec. 4.3 | – | `results/membrane_results.json` | ~7 min |
 
 \*Wall time to execute the whole notebook on a 2-core cloud CPU (no GPU). Most of notebook 02 is Adam-SAA (about 20 min) and the monitoring of its convergence. The computing times reported inside the notebooks exclude JAX compilation and convergence monitoring.
+
+**Figures of the paper.** Notebooks 02, 03, 05, and 06 save the plotted curves to `results/figure_data/` and call the scripts in `paper_figures/`, which draw the figures of the paper in a common style and save them to `figures/`. The scripts can also be run on their own (`python paper_figures/make_cstr_figures.py`). The case-study figures emphasize predictive uncertainty at held-out conditions (trajectories and prediction errors with 90% bands) rather than the training fits. The source of these notebooks was revised after their last full execution: the outputs of the edited cells are empty until the notebooks are run again, and the computing times in the stored outputs are those of the reference machine.
+
+**New case study (notebook 07).** This notebook was added for a case study in which the standard physics are wrong or partially wrong (Raoult's law and the Margules model for ethanol-water). It is independent of the other notebooks, imports the solver from `pcml_vi.py`, and is stored **without outputs**: it was run as a script, and should be executed once on the reference machine so that the outputs and computing times are stored.
 
 **Run order:** `01` → `02` → `03`. Notebooks `04`, `05`, and `06` are independent. The files in `results/` are included, so `02` and `03` can also be run on their own.
 
@@ -114,22 +121,22 @@ Paired audit differences: TR-SAA $-$ Adam-SAA $= -1.82 \pm 0.18$; Adam-SGD $-$ T
 
 | Model | $b$ | $c$ |
 |---|---|---|
-| Hybrid (VI on $b$, $c$; NN point estimate) | 212.1 [209.1, 215.2] | 2.091 [2.078, 2.104] |
-| Hybrid (VI on $b$, $c$ and NN) | 210.0 [207.0, 212.9] | 2.082 [2.070, 2.093] |
+| PCML (VI on $b$, $c$; NN point estimate) | 212.1 [209.1, 215.2] | 2.091 [2.078, 2.104] |
+| PCML (VI on $b$, $c$ and NN) | 210.0 [207.0, 212.9] | 2.082 [2.070, 2.093] |
 | Mechanistic (Arrhenius) | 236.1 [233.6, 238.5] | 2.190 [2.179, 2.200] |
 | Reference (true kinetics) | 211.5 [208.7, 214.4] | 2.103 [2.091, 2.114] |
 
-The Arrhenius-only model is biased and overconfident (its intervals exclude the truth); the hybrid model recovers both parameters. Held-out temperature RMSE (interpolation / extrapolation): hybrid 0.19 / 0.66 K, NODE ensemble 0.28 / 0.74 K, Arrhenius-only 0.61 / 1.36 K. The NODE members violate the energy-material balance relation by up to 2.4-8.8 K/min.
+The Arrhenius-only model is biased and overconfident (its intervals exclude the truth); the PCML model recovers both parameters. Held-out temperature RMSE (interpolation / extrapolation): PCML 0.19 / 0.66 K, NODE ensemble 0.28 / 0.74 K, Arrhenius-only 0.61 / 1.36 K. The NODE members violate the energy-material balance relation by up to 2.4-8.8 K/min.
 
-**Membrane filtration with fouling (notebook 06, Tables 5-6).** Posterior median and 90% interval (true $R_m = 0.20$, $\omega = 0.75$, $B = 1.2$):
+**Membrane filtration with fouling (notebook 06, Tables 5-6).** Posterior median and 90% interval (true $R_m = 0.20$, $\gamma = 0.75$, $B = 1.2$):
 
-| Model | $R_m$ | $\omega$ | $B$ |
+| Model | $R_m$ | $\gamma$ | $B$ |
 |---|---|---|---|
-| Hybrid (VI on $R_m$, $\omega$, $B$; NN point estimate) | 0.2007 [0.1999, 0.2014] | 0.7481 [0.7424, 0.7539] | 1.2068 [1.2016, 1.2121] |
+| PCML (VI on $R_m$, $\gamma$, $B$; NN point estimate) | 0.2007 [0.1999, 0.2014] | 0.7481 [0.7424, 0.7539] | 1.2068 [1.2016, 1.2121] |
 | Mechanistic (constant $\alpha$) | 0.2227 [0.2221, 0.2232] | 0.7201 [0.7144, 0.7258] | 1.1923 [1.1873, 1.1974] |
 | Reference (true fouling law) | 0.2007 [0.2001, 0.2013] | 0.7462 [0.7410, 0.7514] | 1.2049 [1.1996, 1.2102] |
 
-The hybrid posterior follows that of the reference model with the true fouling law; the constant-$\alpha$ model biases $R_m$ by about +11%. Held-out flux RMSE (runs A / B / C): hybrid 0.16 / 0.38 / 0.62 LMH, constant-$\alpha$ 0.82 / 1.09 / 1.90 LMH, NODE ensemble 4.16 / 12.28 / 3.74 LMH; 20% of the NODE trajectories show a rising flux and 13% a negative permeate concentration (none for the hybrid model).
+The PCML posterior follows that of the reference model with the true fouling law; the constant-$\alpha$ model biases $R_m$ by about +11%. Held-out flux RMSE (runs A / B / C): PCML 0.16 / 0.38 / 0.62 LMH, constant-$\alpha$ 0.82 / 1.09 / 1.90 LMH, NODE ensemble 4.16 / 12.28 / 3.74 LMH; 20% of the NODE trajectories show a rising flux and 13% a negative permeate concentration (none for the PCML model).
 
 ---
 
@@ -172,9 +179,9 @@ All random numbers are seeded:
 | 0 | illustrative parameter samples (04) |
 | 26 | measurement noise of the CSTR data (05) |
 | 2026 | measurement noise of the membrane data (06) |
-| 42, 928374, 2027 | SAA banks, audit bank, and predictive draws of the hybrid case studies (05, 06) |
+| 42, 928374, 2027 | SAA banks, audit bank, and predictive draws of the PCML case studies (05, 06) |
 | 0-9 | initialization of the NODE ensemble members (05, 06) |
-| 0, 1 | initialization of the hybrid-model NNs (05: `PRNGKey(0)`; 06: `PRNGKey(1)`) |
+| 0, 1 | initialization of the PCML-model NNs (05: `PRNGKey(0)`; 06: `PRNGKey(1)`) |
 
 Posterior estimates, objective values, and iteration counts are deterministic for a given software stack, but can differ in the last digits across JAX/XLA versions and hardware (floating-point reductions are not bitwise reproducible across platforms). Computing times depend on the hardware; their ratios are the meaningful quantity.
 
@@ -185,7 +192,7 @@ Posterior estimates, objective values, and iteration counts are deterministic fo
 * **Positivity.** The Gaussian family is placed on the rate constants themselves and does not enforce $k_j > 0$. Posterior predictive draws with a non-positive rate constant are discarded (none occur for the fitted posteriors); the VI objective itself is not modified. A log-parameterization gives a strictly positive support.
 * **SAA.** For a fixed bank, the SAA objective is a smooth deterministic NLP, so its stationarity can be verified and any NLP solver (trust-region, interior-point) can be used. Small banks can bias the solution (e.g., underestimate variances); sequential SAA refines it with larger banks, and the independent audit bank provides an unbiased check.
 * **Gauss-Newton.** The curvature matrix of TR-SAA is the Gauss-Newton matrix of the misfit and prior residuals (the entropy term is linear in ${\bf s}$ and has zero Hessian). SciPy's method name `trust-exact` refers to the subproblem solver, not to the use of the exact Hessian.
-* **Hybrid models: what the bands mean.** With point-estimated NN weights, the predictive bands of the hybrid models reflect only the uncertainty of the physical parameters, conditional on the learned closure; they do not cover the error of the learned closure away from the data. Notebook 05 shows how full VI over the NN weights widens the bands.
+* **PCML models: what the bands mean.** With point-estimated NN weights, the predictive bands of the PCML models reflect only the uncertainty of the physical parameters, conditional on the learned closure; they do not cover the error of the learned closure away from the data. Notebook 05 shows how full VI over the NN weights widens the bands.
 * **Bounded positive closures.** The NN closures are `ref * exp(3 * tanh(NN / 3))`: positive, and within a factor $e^{\pm 3}$ of a reference value, which keeps the ODEs well behaved for parameter samples far from the posterior mode. Failed ODE solves return `inf`, which the trust region rejects.
 * **NODE ensemble.** The ensemble band (pointwise 5th-95th percentiles across 10 randomly initialized NODEs) reflects training variability; it is a heuristic and not a Bayesian posterior.
 
@@ -197,7 +204,7 @@ If you use this code, please cite:
 
 ```bibtex
 @article{mukherjee2026vipcml,
-  title   = {Scalable Parameter Estimation and Uncertainty Quantification in Physics Constrained Models using Variational Inference},
+  title   = {Simultaneous Estimation and Uncertainty Quantification for Physics-Constrained Machine Learning using Variational Inference},
   author  = {Mukherjee, Angan and Zavala, Victor M.},
   year    = {2026},
   note    = {Manuscript in preparation}
