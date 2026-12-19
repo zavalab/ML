@@ -3,7 +3,7 @@
 Reads results/figure_data/cstr.npz, written by 05_CSTR_Hybrid_VI_PCML.ipynb.
 """
 import numpy as np
-from paper_style import RED, BLACK, GRAY, DATA, save, set_style, letter, plt
+from paper_style import RED, BLACK, GRAY, DATA, save, set_style, letter, layout, plt
 
 d = np.load(DATA / "cstr.npz")
 t = d["T_FINE"]
@@ -32,9 +32,9 @@ for ax, j, label in [(axes[1], 0, r"$b = (-\Delta H)/(\rho c_p)$ (K L/mol)"), (a
     ax.axvline(d["trues"][j], color=BLACK, ls="--", lw=2, label="True")
     ax.set_xlabel(label); ax.set_ylabel("Posterior density"); ax.set_yticklabels([]); ax.set_ylim(bottom=0)
     ax.legend(frameon=False, loc="upper center")
-for ax, s, x in zip(axes, "abc", [0.90, 0.03, 0.03]):
-    letter(ax, s, x=x)
-fig.tight_layout()
+for ax, s in zip(axes, "abc"):
+    letter(ax, s)
+layout(fig)
 save(fig, "cstr_closure_posteriors.png")
 
 # ------------------------------------------------------------------ predictive uncertainty at held-out conditions
@@ -51,14 +51,15 @@ for n, (Tc, kind) in enumerate(cases):
         ax.fill_between(t, d[key + "_lo"][i, :, 1], d[key + "_hi"][i, :, 1], color=c, alpha=0.2, lw=0)
         ax.plot(t, d[key + "_mean"][i, :, 1], color=c, ls=ls, lw=2.3, label=name)
     ax.plot(t, truth, color=BLACK, ls=":", lw=2.4, label="True")
-    ax.text(0.97, 0.06, fr"$T_c$ = {Tc:.0f} K ({kind})", transform=ax.transAxes, ha="right", fontsize=19,
+    ypos, va = (0.95, "top") if n == 0 else (0.06, "baseline")      # keep the label clear of the bands
+    ax.text(0.97, ypos, fr"$T_c$ = {Tc:.0f} K ({kind})", transform=ax.transAxes, ha="right", va=va, fontsize=19,
             bbox=dict(facecolor="white", edgecolor="none", pad=1.5, alpha=0.85))
     ax = axes[1, n]
     ax.axhline(0, color=BLACK, ls=":", lw=2.4)
     for key, name, c, ls in MODELS:
         ax.fill_between(t, d[key + "_lo"][i, :, 1] - truth, d[key + "_hi"][i, :, 1] - truth, color=c, alpha=0.25, lw=0)
         ax.plot(t, d[key + "_mean"][i, :, 1] - truth, color=c, ls=ls, lw=2.3)
-    ax.plot(t, d["full_lo"][i, :, 1] - truth, color=RED, ls="--", lw=1.8, label=r"PCML (VI on $\theta_P$ and NN), 90\% band")
+    ax.plot(t, d["full_lo"][i, :, 1] - truth, color=RED, ls="--", lw=1.8, label=r"PCML (VI on $\theta_P$ and NN), 90" + ("\\%" if plt.rcParams["text.usetex"] else "%") + " band")
     ax.plot(t, d["full_hi"][i, :, 1] - truth, color=RED, ls="--", lw=1.8)
     ax.set_xlabel("Time (min)")
 axes[0, 0].set_ylabel(r"$T$ (K)"); axes[1, 0].set_ylabel(r"Prediction error of $T$ (K)")
@@ -67,6 +68,6 @@ lim = max(abs(v) for ax in axes[1] for v in ax.get_ylim())
 for ax in axes[1]:
     ax.set_ylim(-lim, lim)
 for ax, s in zip(axes.ravel(), "abcd"):
-    letter(ax, s, x=0.03)
-fig.tight_layout()
+    letter(ax, s)
+layout(fig)
 save(fig, "cstr_predictive.png")

@@ -1,0 +1,9 @@
+jax 0.12.1
+LaTeX text rendering: False
+1^T S = [0. 0. 0. 0.]
+N = 29 measurements, p = 4 kinetic parameters, beta = 0.04, alpha = 10.0
+Adam-SGD (instrumented): 29000 updates in 118.0 s; objective and gradient 72.3 s (61.2%), update and overhead 38.8%
+  same solution as notebook 01: mean [0.4914 0.1911 0.6159 0.7399] sd [0.0086 0.0074 0.0535 0.1097]
+TR-SAA (oracle): 49 iterations, 3.9 s
+   audit objective 51.29 +/- 0.05
+VLE reference model: Laplace correlation of A1 and A2 -0.572; mean-field VI sd [0.00079 0.0015 ] vs Laplace marginal sd [0.00099 0.00166] (ratio [0.8 0.9])

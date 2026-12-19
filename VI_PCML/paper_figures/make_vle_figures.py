@@ -3,7 +3,7 @@
 Reads results/figure_data/vle.npz, written by 07_VLE_VI_PCML.ipynb.
 """
 import numpy as np
-from paper_style import RED, BLACK, GRAY, DATA, save, set_style, letter, plt
+from paper_style import RED, BLACK, GRAY, DATA, save, set_style, letter, layout, plt
 
 d = np.load(DATA / "vle.npz")
 xf, P_EVAL = d["xf"], d["P_EVAL"]
@@ -31,8 +31,8 @@ for ax, j, label in [(axes[1], 0, r"Antoine constant $A_1$ (ethanol)"), (axes[2]
     ax.set_xlabel(label); ax.set_ylabel("Posterior density"); ax.set_yticklabels([]); ax.set_ylim(0, 1.45)
     ax.legend(frameon=False, loc="upper center", ncol=3, fontsize=17, columnspacing=1.0, handlelength=1.4)
 for ax, s in zip(axes, "abc"):
-    letter(ax, s, x=0.03, y=0.08)
-fig.tight_layout()
+    letter(ax, s)
+layout(fig)
 save(fig, "vle_closure_posteriors.png")
 
 # ------------------------------------------------------------------ predictive uncertainty at held-out pressures
@@ -80,7 +80,7 @@ for key, name, c, ls in MODELS:
 ax.plot([], [], color=BLACK, ls=":", lw=2.6, label="True")
 ax.legend(frameon=True, facecolor="white", edgecolor="none", loc="upper left", fontsize=18)
 for ax, s in zip([axes[0, 0], axes[0, 1], axes[1, 0], axes[1, 1]], "abcd"):
-    letter(ax, s, x=0.03, y=0.12)
-letter(ax_az, "e", x=0.86, y=0.06)
-fig.tight_layout()
+    letter(ax, s)
+letter(ax_az, "e")
+layout(fig)
 save(fig, "vle_predictive.png")

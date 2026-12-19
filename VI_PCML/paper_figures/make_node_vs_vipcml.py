@@ -3,7 +3,7 @@
 Reads results/figure_data/node_vs_vipcml.npz, written by 03_NODE_vs_VI_PCML.ipynb.
 """
 import numpy as np
-from paper_style import RED, BLACK, GRAY, DATA, save, set_style, plt
+from paper_style import RED, BLACK, GRAY, DATA, save, set_style, letter, layout, plt
 
 set_style(30)
 plt.rcParams.update({"axes.labelsize": 34})
@@ -25,7 +25,7 @@ for k, ax in enumerate(axes.ravel()):
         if f"{key}_lo" in d.files:
             ax.fill_between(T, d[f"{key}_lo"][:, j], d[f"{key}_hi"][:, j], color=COLORS[j], alpha=0.25, lw=0, zorder=2)
         ax.plot(T, d[f"{key}_mean"][:, j], color=COLORS[j], lw=3.0, zorder=3, label=LABELS[j])
-    ax.text(0.03, 0.93, f"({'abcd'[k]})", transform=ax.transAxes, fontsize=32, va="top")
+    letter(ax, "abcd"[k], size=34)
     ax.legend(frameon=False, ncol=2, fontsize=28, loc="upper right", columnspacing=1.0, handlelength=1.6,
               markerscale=1.6, borderaxespad=0.2)
 for ax in axes[1]:
@@ -34,5 +34,5 @@ for ax in axes[:, 0]:
     ax.set_ylabel(r"Coverage $(\phi)$")
 axes[0, 0].set_xlim(0, 10)
 axes[0, 0].set_ylim(-0.05, 1.32)
-fig.tight_layout()
+layout(fig)
 save(fig, "node_vs_vipcml.png", dpi=300)

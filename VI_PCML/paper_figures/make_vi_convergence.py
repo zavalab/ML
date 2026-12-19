@@ -1,16 +1,16 @@
 """Figure 7: convergence of the three optimizers versus iterations and versus wall-clock time.
 
-Reads fig/data/vi_convergence.json (histories recorded by 02_VI_PCML_Microkinetic_Sequential_SAA.ipynb).
-The elapsed times of each method are scaled so that the total equals the computing time reported in the
-paper (Table "Computational performance"), which was measured on the reference two-core CPU.
+Reads results/figure_data/vi_convergence.json (histories recorded by 02_VI_PCML_Microkinetic_Sequential_SAA.ipynb).
+The elapsed times are the computing times measured in that run (excluding compilation and monitoring), so that
+the wall-clock panel is consistent with the computing times reported in the paper.
 """
 import json
 from pathlib import Path
 import numpy as np
-from paper_style import RED, BLACK, GRAY, DATA, save, set_style, letter, plt
+from paper_style import RED, BLACK, GRAY, DATA, save, set_style, letter, layout, plt
 
 d = json.load(open(DATA / "vi_convergence.json"))
-REPORTED = {"tr": 36.9, "adam": 837.4, "sgd": 55.2}     # s, Table of computational performance
+REPORTED = {k: d[k + "_seconds"] for k in ("tr", "adam", "sgd")}     # s, computing times of the run
 set_style(24)
 
 def curve(key):
@@ -38,6 +38,6 @@ axes[0].yaxis.set_major_locator(FixedLocator([75, 100, 200, 400, 800]))
 axes[0].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
 axes[0].yaxis.set_minor_formatter(NullFormatter())
 axes[0].legend(frameon=True, facecolor="white", edgecolor="none", loc="upper right")
-letter(axes[0], "a", x=0.03, y=0.12); letter(axes[1], "b", x=0.03, y=0.12)
-fig.tight_layout()
+letter(axes[0], "a"); letter(axes[1], "b")
+layout(fig)
 save(fig, "vi_convergence.png", dpi=250)

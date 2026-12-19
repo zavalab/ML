@@ -2,24 +2,24 @@
   "Adam-SGD": {
     "iterations": 29000,
     "termination": "iteration budget",
-    "seconds": 55.195056384000054,
-    "audit_mean": 76.07318900318839,
-    "audit_se": 0.10095665333258627
+    "seconds": 132.15281204900003,
+    "audit_mean": 76.07318900318835,
+    "audit_se": 0.10095665333258545
   },
   "Adam-SAA": {
     "iterations": 3000,
     "termination": "iteration budget",
-    "seconds": 837.4221326210005,
-    "audit_mean": 77.23455897880223,
-    "audit_se": 0.2515820353332326
+    "seconds": 1257.3212114389967,
+    "audit_mean": 77.2345589788022,
+    "audit_se": 0.2515820353332334
   },
   "TR-SAA": {
     "iterations": 55,
     "fg_calls": 57,
     "H_calls": 57,
     "termination": "Optimization terminated successfully.",
-    "seconds": 36.923835537,
-    "audit_mean": 75.41604652091013,
-    "audit_se": 0.08425345511427941
+    "seconds": 46.09139867200065,
+    "audit_mean": 75.41604652091011,
+    "audit_se": 0.08425345511427959
   }
 }

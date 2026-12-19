@@ -4,7 +4,7 @@ Reads results/figure_data/membrane.npz, written by 06_Membrane_Fouling_VI_PCML.i
 """
 from pathlib import Path
 import numpy as np
-from paper_style import RED, BLACK, GRAY, DATA, save, set_style, letter, plt
+from paper_style import RED, BLACK, GRAY, DATA, save, set_style, letter, layout, plt
 
 d = np.load(DATA / "membrane.npz")
 t = d["T_FINE"]
@@ -36,9 +36,9 @@ ax_b.axvline(1.0, color=BLACK, ls="--", lw=2, label="True")
 ax_b.set_yticks([0.35, 1.35, 2.35], [r"$R_m$", r"$\gamma$", r"$B$"])
 ax_b.set_xlabel("Parameter / true value")
 ax_b.set_xlim(xs[0], xs[-1]); ax_b.set_ylim(0, 2.95)
-ax_b.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=0.9, loc="center", bbox_to_anchor=(0.62, 0.5))
-letter(ax_a, "a", x=0.03, y=0.12); letter(ax_b, "b", x=0.92)
-fig.tight_layout()
+ax_b.legend(frameon=False, loc="center left", bbox_to_anchor=(1.01, 0.5))    # outside, so that no line is hidden
+letter(ax_a, "a"); letter(ax_b, "b")
+layout(fig)
 save(fig, "membrane_closure_posteriors.png")
 
 # ------------------------------------------------------------------ predictive uncertainty at held-out runs
@@ -66,9 +66,7 @@ for j in range(3):
     ax.set_xlabel("Time (h)")
 axes[0, 0].set_ylabel(r"$J$ (LMH)"); axes[1, 0].set_ylabel(r"Prediction error of $J$ (LMH)")
 axes[0, 0].legend(frameon=False, fontsize=16, loc="lower left")
-for ax, s in zip(axes[0], "abc"):
-    letter(ax, s, x=0.86, y=0.14) if s == "a" else letter(ax, s, x=0.03, y=0.14)
-for ax, s in zip(axes[1], "def"):
-    letter(ax, s, x=0.03, y=0.14)
-fig.tight_layout()
+for ax, s in zip(axes.ravel(), "abcdef"):
+    letter(ax, s)
+layout(fig, h_pad=2.0)
 save(fig, "membrane_predictive.png")
