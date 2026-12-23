@@ -10,8 +10,6 @@ interface prediction in the accompanying manuscript.
 Zavala, V. M. "Scalable Extraction of Information on Protein-Protein Interactions
 using Topological Data Analysis" (*manuscript under review*).
 
-Zavala Group, University of Wisconsin-Madison — <https://zavalab.engr.wisc.edu/>
-
 ## What the Workflow Does
 
 For every vertex of a protein molecular surface, the workflow
