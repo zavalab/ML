@@ -8,7 +8,8 @@ interface prediction in the accompanying manuscript.
 
 **Mukherjee, A.**, Park, B., Malmstrom, A., Cisewski-Kehe, J., Van Lehn, R. C., and
 Zavala, V. M. "Scalable Extraction of Information on Protein-Protein Interactions
-using Topological Data Analysis" (*manuscript under review*).
+using Topological Data Analysis." *bioRxiv* (2026).
+<https://doi.org/10.64898/2026.08.06.743405>
 
 ## What the Workflow Does
 
@@ -183,5 +184,21 @@ data/protein_csvs/   protein surface CSV files
 
 ## Citation
 
-If you use this code, please cite the manuscript above and the original MaSIF
-benchmark (Gainza et al., *Nature Methods*, 2020) when comparing against it.
+If you use this code, please cite:
+
+Mukherjee, A., Park, B., Malmstrom, A., Cisewski-Kehe, J., Van Lehn, R. C., and
+Zavala, V. M. "Scalable Extraction of Information on Protein-Protein Interactions
+using Topological Data Analysis." *bioRxiv* (2026).
+<https://doi.org/10.64898/2026.08.06.743405>
+
+```bibtex
+@article{mukherjee2026tda4protein,
+  title   = {Scalable Extraction of Information on Protein-Protein Interactions
+             using Topological Data Analysis},
+  author  = {Mukherjee, Angan and Park, ByungUk and Malmstrom, Adam and
+             Cisewski-Kehe, Jessi and Van Lehn, Reid C. and Zavala, Victor M.},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.08.06.743405}
+}
+```
