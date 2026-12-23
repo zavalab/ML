@@ -1,144 +1,189 @@
-# Analyzing Protein-Protein Interactions using Topology
+# TDA4Protein: Weighted Topological Descriptors for Protein-Protein Interface Prediction
 
-This repository contains all codes and data necessary for the implementation of a topology-based workflow used for protein interface prediction in the accompanying manuscript.
+This repository contains a reproducible implementation of the chemically weighted
+topological data analysis (TDA) workflow used for protein-protein interaction (PPI)
+interface prediction in the accompanying manuscript.
 
 ## Publication
 
-This repository consists of scripts corresponding to the TDA-NN framework for predicting protein interface patches as discussed in the research paper:
+**Mukherjee, A.**, Park, B., Malmstrom, A., Cisewski-Kehe, J., Van Lehn, R. C., and
+Zavala, V. M. "Scalable Extraction of Information on Protein-Protein Interactions
+using Topological Data Analysis" (*manuscript under review*).
 
-**Mukherjee, A.**, Park, B., Malmstrom, A., Cisewski-Kehe, J., Van Lehn, R. C., and Zavala, V. M. "Scalable Extraction of Information on Protein-Protein Interactions using Topological Data Analysis" (*manuscript under review*)
+Zavala Group, University of Wisconsin-Madison — <https://zavalab.engr.wisc.edu/>
 
-The canonical manuscript split files are included in `data/splits/`:
+## What the Workflow Does
 
-- `training.txt`: 3003 protein-chain tags
+For every vertex of a protein molecular surface, the workflow
+
+1. builds an **uncapped** local patch, i.e., all surface vertices within a Euclidean
+   radius `R` of the center (no cap on the number of points per patch);
+2. computes the Euler characteristic (EC) function of the alpha complex of the patch,
+   both unweighted and **weighted by chemical surface features** (electrostatic
+   potential, hydrogen-bond potential, hydropathy), so that physicochemical
+   heterogeneity enters the filtration itself;
+3. reduces the topological descriptors with a PCA fitted on training patches only and
+   concatenates them with radially averaged chemical descriptors; and
+4. trains a compact neural network (NN) that predicts an interface propensity per
+   surface vertex.
+
+The weighted alpha complex is the alpha complex of the power distance
+`pi_k(y) = ||y - x_k||^2 - w_k` with vertex weights
+`w_k = ((1 + clip(f_c(x_k) / s_c, -1, 1)) / 2)^2` and channel scales
+`s = (3.4, 1.0, 4.5)` for (electrostatics, hydrogen bond, hydropathy).
+
+## Headline Results
+
+Mean per-protein test ROC AUC over the 354 test proteins, computed at **all** surface
+vertices with five-seed ensembles; preprocessing and training measured on a single CPU
+core (Table 3 of the manuscript).
+
+| Descriptor set | R (A) | Parameters | Test AUC | Preprocessing (s/protein) | Training (s) |
+|---|---|---|---|---|---|
+| Unweighted TDA-NN | 9 | 5,185 | 0.569 | 1.8 | 55 |
+| Chemical only (NN) | 9 | 1,474 | 0.756 | 0.8 | 22 |
+| Weighted TDA-NN (electrostatics) | 9 | 4,993 | 0.714 | 2.1 | 54 |
+| Weighted TDA-NN (H-bond) | 9 | 5,313 | 0.680 | 2.1 | 55 |
+| Weighted TDA-NN (hydropathy) | 9 | 4,865 | 0.721 | 2.0 | 28 |
+| Weighted TDA-NN (all) | 9 | 8,385 | 0.758 | 6.0 | 58 |
+| **Weighted TDA-NN (all) + chemical** | **9** | **9,153** | **0.770** | **6.7** | **64** |
+| Unweighted TDA-NN | 12 | 5,057 | 0.588 | 3.7 | 27 |
+| Chemical only (NN) | 12 | 1,594 | 0.765 | 0.8 | 12 |
+| Weighted TDA-NN (electrostatics) | 12 | 4,737 | 0.710 | 4.2 | 30 |
+| Weighted TDA-NN (H-bond) | 12 | 5,185 | 0.685 | 4.2 | 30 |
+| Weighted TDA-NN (hydropathy) | 12 | 4,737 | 0.725 | 4.2 | 27 |
+| Weighted TDA-NN (all) | 12 | 7,873 | 0.763 | 12.5 | 32 |
+| **Weighted TDA-NN (all) + chemical** | **12** | **8,833** | **0.778** | **13.2** | **30** |
+
+For reference, MaSIF-site reaches a test AUC of 0.84 with 9,267 trainable parameters,
+about 27 s/protein of preprocessing and about 6 h of GPU training, and dMaSIF-site
+reaches 0.87 with 4,242 parameters, 0.35 s/protein on a GPU and about 6.3 h of GPU
+training. The models in this repository are therefore comparable in size to the
+geometric deep learning baselines and are trained more than two orders of magnitude
+faster, on CPUs only.
+
+## Data
+
+The canonical manuscript split files are in `data/splits/`:
+
+- `training.txt`: 3,003 protein-chain tags
 - `testing.txt`: 359 protein-chain tags
-- Total: 3362 entries
 
-The protein surface CSV files are provided in `data/protein_csvs/`. Each CSV is named `<protein_id>.csv` and includes:
+After excluding training proteins without available surface data and applying the
+MaSIF-site protein filters, 2,620 training, 295 validation, and 354 test proteins are
+used; the validation proteins are a 10% protein-level hold-out of the training split
+(see `docs/reproducibility.md`).
+
+The protein surface CSV files are in `data/protein_csvs/`. Each file is named
+`<protein_id>.csv` and contains
 
 ```text
 x,y,z,charge,hbond,hphob,iface,nx,ny,nz
 ```
 
-Only `x`, `y`, `z`, `charge`, `hbond`, `hphob`, and `iface` are required by these scripts.
+Only `x`, `y`, `z`, `charge`, `hbond`, `hphob`, and `iface` are used by these scripts.
 
 ## Environment
 
-The repository is script-based. Run all commands from the repository root.
+The repository is script-based; run all commands from the repository root. A Python
+environment with `numpy`, `pandas`, `scipy`, `scikit-learn`, `matplotlib`, `joblib`,
+`gudhi`, and `torch` is required. No GPU is needed at any stage.
 
-The scripts require a Python environment with `numpy`, `pandas`, `scipy`, `scikit-learn`, `matplotlib`, `tqdm`, `joblib`, `gudhi`, and `torch` available.
-
-## Recommended Data Layout
-
-```text
-data/
-  splits/
-    training.txt
-    testing.txt
-  protein_csvs/
-    1A0G_B.csv
-    ...
+```bash
+pip install numpy pandas scipy scikit-learn matplotlib joblib gudhi torch
 ```
 
-The `features/`, `descriptors/`, and `results/` folders are generated when the scripts are run. They are not included in the repository because they are reproducible from the CSV inputs.
+The manuscript figures use LaTeX text rendering; pass `--no-usetex` to
+`scripts/make_figures.py` if LaTeX is not installed.
 
 ## Full Pipeline
 
-### Data Download
-
-The protein surface CSV files are provided separately as `protein_csvs.zip`.
-
-Download `protein_csvs.zip` from [Google Drive](https://drive.google.com/file/d/1mBtB3PWEUaauj9k1Re0iAkrMZ5Ugb0wC/view?usp=sharing).
-
-Then unzip it into the repository `data/` folder:
-
 ```bash
-unzip protein_csvs.zip -d data/
+bash scripts/run_full_pipeline.sh data/protein_csvs 9     # 9 A patch radius
+bash scripts/run_full_pipeline.sh data/protein_csvs 12    # 12 A patch radius
 ```
 
-From the repository root:
-
-```bash
-bash scripts/run_full_pipeline.sh data/protein_csvs 9
-```
-
-This runs:
-
-1. split/data validation
-2. alpha-complex Betti and Euler characteristic feature extraction
-3. chemical feature averaging over nested radii
-4. PCA fitting on the training set and projection of train/test proteins
-5. feedforward neural network (NN) training
-6. ROC AUC training curve plotting
-
-For a 12 Angstrom patch radius:
-
-```bash
-bash scripts/run_full_pipeline.sh data/protein_csvs 12
-```
+This runs dataset validation, descriptor extraction, training of the seven descriptor
+sets, all-vertex evaluation, the comparison table, the paired statistical tests, and
+the figures. The `data/features/` and `results/` folders are generated by the scripts
+and are not tracked by Git.
 
 ## Individual Commands
 
-Validate local data availability:
+Validate the local data and write a dataset manifest:
 
 ```bash
 python scripts/validate_dataset.py --csv-dir data/protein_csvs
 ```
 
-Extract alpha-complex TDA and chemical features:
+Extract the unweighted and weighted EC functions and the chemical descriptors:
 
 ```bash
-python scripts/extract_tda_features.py \
+python scripts/extract_features.py \
   --csv-dir data/protein_csvs \
   --patch-radius 9 \
   --feature-dir data/features/alpha_9a \
   --skip-existing
 ```
 
-Fit PCA and write PCA-reduced descriptors:
-
-```bash
-python scripts/fit_pca_descriptors.py \
-  --feature-dir data/features/alpha_9a \
-  --descriptor-dir data/descriptors/combined_alpha_9a \
-  --pca-dir results/pca_combined_alpha_9a \
-  --feature-set combined
-```
-
-Run ablations by changing `--feature-set` to `tda` or `chemical` and writing to separate descriptor folders.
-
-Train the neural network:
+Train one descriptor set (the configuration, the training epoch, and the PCA
+projection are all selected on the training/validation proteins only):
 
 ```bash
 python scripts/train_nn.py \
-  --descriptor-dir data/descriptors/combined_alpha_9a \
-  --output-dir results/nn_combined_alpha_9a \
-  --epochs 50
+  --feature-dir data/features/alpha_9a \
+  --feature-set weighted_all_chem \
+  --patch-radius 9 \
+  --output-dir results/weighted_all_chem_9a
 ```
 
-Generate training curves:
+Available descriptor sets: `unweighted`, `chemical`, `weighted_elec`, `weighted_hb`,
+`weighted_hphob`, `weighted_all`, `weighted_all_chem`.
+
+Evaluate the five-seed ensemble over all surface vertices of the test proteins:
 
 ```bash
-python scripts/plot_training_curves.py \
-  --history-csv results/nn_combined_alpha_9a/training_history.csv \
-  --output-png results/nn_combined_alpha_9a/training_auc_curves.png
+python scripts/evaluate_all_vertices.py \
+  --results-dir results/weighted_all_chem_9a \
+  --csv-dir data/protein_csvs
 ```
 
-## Reference
-This code accompanies the preprint:
+Collect the manuscript comparison table and the paired statistics:
 
-Angan Mukherjee, ByungUk Park, Adam Malmstrom, Jessi Cisewski-Kehe, Reid C. Van Lehn, and Victor M. Zavala. "Scalable Extraction of Information on Protein-Protein Interactions using Topological Data Analysis." bioRxiv (2026). https://doi.org/10.64898/2026.08.06.743405
+```bash
+python scripts/collect_results.py --results-dirs results/*_9a \
+  --output results/comparison_table_9a.csv
 
-## BibTeX
-```bibtex
-@misc{mukherjee2026scalable,
-  title        = {{Scalable Extraction of Information on Protein-Protein Interactions using Topological Data Analysis}},
-  author       = {Mukherjee, Angan and Park, ByungUk and Malmstrom, Adam and Cisewski-Kehe, Jessi and Van Lehn, Reid C. and Zavala, Victor M.},
-  howpublished = {bioRxiv},
-  year         = {2026},
-  doi          = {10.64898/2026.08.06.743405}
-}
+python scripts/paired_statistics.py \
+  --reference results/weighted_all_chem_9a \
+  --compare results/chemical_9a results/weighted_all_9a \
+  --output results/paired_statistics_9a.csv
 ```
 
-## Authors
-Angan Mukherjee, ByungUk Park, Adam Malmstrom, Jessi Cisewski-Kehe, Reid C. Van Lehn, and Victor M. Zavala
+Count the trainable parameters of the configuration grid:
+
+```bash
+python scripts/count_parameters.py --input-dim 101
+```
+
+Generate the manuscript figures:
+
+```bash
+python scripts/make_figures.py --results-dirs results/*_9a results/*_12a \
+  --output-dir results/figures
+```
+
+## Repository Layout
+
+```text
+src/protein_tda/     library code (features, descriptors, model, training, evaluation)
+scripts/             command-line entry points of the workflow
+docs/                data preparation, reproducibility, and manuscript mapping notes
+data/splits/         canonical training and testing protein lists
+data/protein_csvs/   protein surface CSV files
+```
+
+## Citation
+
+If you use this code, please cite the manuscript above and the original MaSIF
+benchmark (Gainza et al., *Nature Methods*, 2020) when comparing against it.

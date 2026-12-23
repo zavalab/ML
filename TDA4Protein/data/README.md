@@ -1,23 +1,21 @@
 # Data Folder
 
-This folder contains the canonical train/test split files used by the TDA4Protein pipeline.
-
-## Included Files
+This folder holds the canonical train/test split files and the protein surface CSV
+files used by the pipeline.
 
 ```text
-data/
-  README.md
-  dataset_split_manifest.csv
-  splits/
-    training.txt
-    testing.txt
+data/splits/training.txt      3,003 protein-chain tags
+data/splits/testing.txt         359 protein-chain tags
+data/protein_csvs/<id>.csv    surface vertices, chemical features, interface labels
 ```
 
-## Protein CSV Files
+Each CSV contains `x,y,z,charge,hbond,hphob,iface` (surface normals `nx,ny,nz` may be
+present and are ignored). See `docs/data_prep.md` for the column definitions and for
+the files that the scripts generate.
 
-The protein surface CSV files are not committed directly to GitHub because the folder contains thousands of files. They are provided separately as `protein_csvs.zip`.
+The validation proteins are not a separate list: they are a 10% protein-level hold-out
+of `training.txt`, drawn reproducibly by `protein_tda.io.split_train_validation`
+(see `docs/reproducibility.md`).
 
-Download `protein_csvs.zip` from [Google Drive](https://drive.google.com/file/d/1mBtB3PWEUaauj9k1Re0iAkrMZ5Ugb0wC/view?usp=sharing).
-
-Then unzip it into this `data/` folder.
-
+The `features/`, `descriptors/`, and `results/` folders are created when the scripts
+are run. They are reproducible from the CSV inputs and are not tracked by Git.
