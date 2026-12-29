@@ -1,0 +1,4 @@
+step,seconds
+EC vectorized (828 TTCFs),7.294150352478027
+"EC + Betti, GUDHI (828 TTCFs)",88.50375485420227
+"k-means (k=5, 50 inits)",0.3547554016113281

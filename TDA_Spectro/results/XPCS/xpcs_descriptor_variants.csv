@@ -1,0 +1,7 @@
+descriptor,ARI_vs_AINERD,eta2_log_tau,eta2_mean_intensity
+EC curve (main text),0.07,0.41,0.41
+"EC curve, PCA (90%)",0.08,0.44,0.44
+"EC curve, standardized",0.17,0.39,0.56
+Betti-0 and Betti-1 curves,0.2,0.6,0.68
+Diagonal-averaged g2,0.65,0.75,0.89
+AI-NERD latent vectors,1.0,0.75,0.88
