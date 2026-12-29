@@ -1,0 +1,9 @@
+# Tested with Python 3.13 (notebooks 02-05, figures) and Python 3.10 (notebook 01), CPU only.
+numpy>=2.0            # tested 2.5.3 / 2.2.6
+scipy>=1.13           # tested 1.18.1 / 1.15.3
+pandas>=2.0           # tested 3.0.5 / 2.3.3
+scikit-learn>=1.5     # tested 1.9.1 / 1.7.2
+matplotlib>=3.9       # tested 3.11.2 / 3.10.9
+gudhi>=3.10           # tested 3.13.0 (reference EC / Betti curves)
+torch>=2.2            # tested 2.16.0, CPU (notebook 03 only)
+jupyterlab            # or any Jupyter front end
